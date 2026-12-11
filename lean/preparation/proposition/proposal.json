@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a nonempty subtraction set $S\\subseteq\\mathbb{Z}_{>0}$.",
+      "id": "subtraction-set",
+      "lean_fragment": "∀ moves : Set Nat, moves.Nonempty → (∀ s ∈ moves, 0 < s) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two players alternate removing pebbles from one heap. At a heap of size $h$, a move removes $s\\in S\\cap\\{1,\\dots,h\\}$ pebbles, and the mover keeps those pebbles. The game stops when no move is legal. Each player maximizes the total they collect.",
+      "id": "legal-moves",
+      "lean_fragment": "(List.range (h + 1)).foldl\n                (fun best s =>\n                  if legal : 0 < s ∧ s ≤ h ∧ s ∈ moves then",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A profile lists the current mover's fixed tie-breaking rule first and the other player's rule second. Here $\\mathrm{F}$ denotes friendly and $\\mathrm{A}$ denotes antagonistic. Write $d(X)$ for the profile obtained by exchanging the two rules.",
+      "id": "dual-convention",
+      "lean_fragment": "let reply := previous (h - s)\n                      (Nat.sub_lt (lt_of_lt_of_le legal.1 legal.2.1) legal.1)\n                      (convention.2, convention.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At a terminal heap the two continuation payoffs are $(0,0)$.",
+      "id": "terminal-payoffs",
+      "lean_fragment": "else\n                    best)\n                (0, 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Otherwise, each legal $s$ gives the candidate pair\n$$\n\\bigl(s+o_{d(X)}^2(h-s),\\,o_{d(X)}^1(h-s)\\bigr).\n$$",
+      "id": "candidate-payoffs",
+      "lean_fragment": "let reply := previous (h - s)\n                      (Nat.sub_lt (lt_of_lt_of_le legal.1 legal.2.1) legal.1)\n                      (convention.2, convention.1)\n                    let candidate := (s + reply.2, reply.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose a candidate maximizing the first coordinate. Among these candidates, maximize the second coordinate if the mover is friendly and minimize it if the mover is antagonistic. The resulting pair is $\\bigl(o_X^1(h),o_X^2(h)\\bigr)$. At the initial heap these coordinates belong to the first and second players, respectively.",
+      "id": "maximize-and-break-ties",
+      "lean_fragment": "if best.1 < candidate.1 ∨\n                        (best.1 = candidate.1 ∧\n                          (if convention.1 then best.2 < candidate.2\n                           else candidate.2 < best.2)) then\n                      candidate\n                    else\n                      best",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture Seventeen asserts that for every such $S$ and every pair $X,Y\\in\\tau$, there exists a nonnegative integer $B$, which may depend on $S,X,Y$, such that for all $h\\in\\mathbb{Z}_{\\ge 0}$ and both $i\\in\\{1,2\\}$,\n$$\n\\left|o_Y^i(h)-o_X^i(h)\\right|\\le B.\n$$",
+      "id": "uniform-bound",
+      "lean_fragment": "∀ first second : Bool × Bool, ∃ bound : Nat, ∀ heap : Nat,\n        let before := outcome heap first\n        let after := outcome heap second\n        (Int.ofNat after.1 - Int.ofNat before.1).natAbs ≤ bound ∧\n          (Int.ofNat after.2 - Int.ofNat before.2).natAbs ≤ bound",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-28fac31ef90b9b41c9db49deacea9b1ee99aa491",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the four outcomes by backward induction and states that one bound controls the absolute payoff differences of both players for every initial heap.",
+      "credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson, and Divya Murali posed Conjecture Seventeen in Section Six and gave the payoff recurrence in Definition Two of their paper.",
+      "motivation": "A fixed tie-breaking rule can change either player’s equilibrium payoff. The conjecture asks whether the size of that change stays bounded as the initial heap grows with the subtraction set and the two conventions fixed.",
+      "statement": "Fix a nonempty subtraction set $S\\subseteq\\mathbb{Z}_{>0}$. For each $X\\in\\tau=\\{\\mathrm{FvF},\\mathrm{FvA},\\mathrm{AvF},\\mathrm{AvA}\\}$, let $o_X^i(h)$ be the pure subgame-perfect equilibrium payoff of player $i$ at initial heap size $h$, as defined below. Player one moves first.\n\nConjecture Seventeen asserts that for every such $S$ and every pair $X,Y\\in\\tau$, there exists a nonnegative integer $B$, which may depend on $S,X,Y$, such that for all $h\\in\\mathbb{Z}_{\\ge 0}$ and both $i\\in\\{1,2\\}$,\n$$\n\\left|o_Y^i(h)-o_X^i(h)\\right|\\le B.\n$$",
+      "title": "Bounded payoff differences in cumulative subtraction games"
+    },
+    "zh": {
+      "contribution": "Lean 命题以逆向归纳定义四种约定的收益，表述同一个上界在所有初始堆上同时约束两位玩家的收益绝对差。",
+      "credit": "Anjali Bhagat、Tanmay Kulkarni、Urban Larsson 和 Divya Murali 在论文第六节提出猜想十七，并在定义二给出收益递推。",
+      "motivation": "固定的平局处理规则可能改变任一玩家的均衡收益。猜想询问，固定减法集和两种约定后，随着初始堆大小增长，这种变化的幅度是否始终有界。",
+      "statement": "固定非空减法集 $S\\subseteq\\mathbb{Z}_{>0}$。对每个 $X\\in\\tau=\\{\\mathrm{FvF},\\mathrm{FvA},\\mathrm{AvF},\\mathrm{AvA}\\}$，以 $o_X^i(h)$ 表示初始堆大小为 $h$ 时玩家 $i$ 的纯策略子博弈精炼均衡收益，具体递推见下文。玩家一先行动。\n\n猜想十七断言，对每个这样的 $S$ 和任意两种约定 $X,Y\\in\\tau$，存在可依赖于 $S,X,Y$ 的非负整数 $B$，使得对所有 $h\\in\\mathbb{Z}_{\\ge 0}$ 和两位玩家 $i\\in\\{1,2\\}$ 均有\n$$\n\\left|o_Y^i(h)-o_X^i(h)\\right|\\le B.\n$$",
+      "title": "累积减法游戏中的收益差有界性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-061904-7FA0-BoundedPayoffDifferencesInCumulativeSubtractionGames",
+  "review_scope": {
+    "boundary_cases": "A heap with no legal move has zero continuation payoffs. With legal moves, a positive first coordinate displaces the initial zero accumulator. Exact ties in both coordinates leave the payoff pair unchanged.",
+    "correspondence": {
+      "conclusion": "For each fixed subtraction set and convention pair there is a nonnegative integer bound on both absolute payoff differences, uniform in the initial heap size.",
+      "correspondence": "The Lean fold enumerates precisely the legal moves, uses both reversed roles and reversed rule entries at the smaller heap, and makes the two signed payoff differences before taking their natural absolute values.",
+      "definitions": "The introduction fixes the rules of play and defines a player’s discrepancy. Definition Two on pages four and five gives the four outcomes and the dual convention used in recursion.",
+      "hypotheses": "The subtraction set is a nonempty set of positive integers, the heap size is a nonnegative integer, and each player commits to one of the two fixed rules used in Definition Two.",
+      "reviewer": "site-review-itmaVJdv68OogxJsHZ4e9n1SsyR9tFLAiMiU-YU-20c",
+      "scope": "The proposition is the independent conjecture in Section Six. Its four convention profiles are those defined in Section Two, and the bound is quantified inside the choice of subtraction set and profile pair.",
+      "source_statement": "The source is Conjecture Seventeen on page twelve of version two of the four authors’ preprint. It asks for bounded discrepancies for any subtraction set and any two tie-breaking conventions."
+    },
+    "dependencies": "The mathematical dependencies are the introductory definition of the game and discrepancies, Definition Two on payoff recursion, and the statement of Conjecture Seventeen. The Lean target imports Mathlib.",
+    "domains": "Natural numbers encode heap sizes and payoffs. The subtraction set may be infinite, each legal move list is finite, and a pair of Boolean rules covers all four profiles.",
+    "nonvacuity": "Nonempty positive subtraction sets and all four convention profiles are permitted. The paper’s first table gives a heap and two conventions with a nonzero difference in the second player’s payoff.",
+    "preparer": "site-publication-28fac31ef90b9b41c9db49deacea9b1ee99aa491",
+    "reviewer": "site-review-itmaVJdv68OogxJsHZ4e9n1SsyR9tFLAiMiU-YU-20c",
+    "source_sha256": "f6726759f0612418f3951fb7e0f2f116256cb800e3eac661ace4dbabed443f46",
+    "target_digest": "089dd0c744e7a9abce3f1b5f8fadc49b744be8ec6ddf788a37403ff433b46378"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anjali Bhagat",
+      "Tanmay Kulkarni",
+      "Urban Larsson",
+      "Divya Murali"
+    ],
+    "locator": "Conjecture Seventeen in Section Six on page twelve. Definition Two on pages four and five.",
+    "path": "README.md",
+    "prior_credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson, and Divya Murali posed this conjecture and defined the four payoff conventions in their paper.",
+    "revision": "28fac31ef90b9b41c9db49deacea9b1ee99aa491",
+    "sha256": "f6726759f0612418f3951fb7e0f2f116256cb800e3eac661ace4dbabed443f46"
+  },
+  "source_digest": "f6726759f0612418f3951fb7e0f2f116256cb800e3eac661ace4dbabed443f46",
+  "sources": {
+    "README.md": {
+      "sha256": "f6726759f0612418f3951fb7e0f2f116256cb800e3eac661ace4dbabed443f46"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ moves : Set Nat, moves.Nonempty → (∀ s ∈ moves, 0 < s) →\n      let outcome : Nat → (Bool × Bool) → Nat × Nat :=\n        fun heap =>\n          Nat.strongRecOn (motive := fun _ => (Bool × Bool) → Nat × Nat) heap\n            (fun h previous convention =>\n              (List.range (h + 1)).foldl\n                (fun best s =>\n                  if legal : 0 < s ∧ s ≤ h ∧ s ∈ moves then\n                    let reply := previous (h - s)\n                      (Nat.sub_lt (lt_of_lt_of_le legal.1 legal.2.1) legal.1)\n                      (convention.2, convention.1)\n                    let candidate := (s + reply.2, reply.1)\n                    if best.1 < candidate.1 ∨\n                        (best.1 = candidate.1 ∧\n                          (if convention.1 then best.2 < candidate.2\n                           else candidate.2 < best.2)) then\n                      candidate\n                    else\n                      best\n                  else\n                    best)\n                (0, 0))\n      ∀ first second : Bool × Bool, ∃ bound : Nat, ∀ heap : Nat,\n        let before := outcome heap first\n        let after := outcome heap second\n        (Int.ofNat after.1 - Int.ofNat before.1).natAbs ≤ bound ∧\n          (Int.ofNat after.2 - Int.ofNat before.2).natAbs ≤ bound\n",
+    "state": "preparing",
+    "target_digest": "089dd0c744e7a9abce3f1b5f8fadc49b744be8ec6ddf788a37403ff433b46378"
+  },
+  "target_id": "proposition"
+}

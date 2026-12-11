@@ -24,6 +24,30 @@
           "value": "该猜想考察固定减法集后，随着初始堆大小增长，平局处理规则能否让任一玩家的均衡收益产生任意大的变化。"
         }
       },
+      "review": {
+        "boundary_cases": "A heap with no legal move has zero continuation payoffs. With legal moves, a positive first coordinate displaces the initial zero accumulator. Exact ties in both coordinates leave the payoff pair unchanged.",
+        "correspondence": {
+          "conclusion": "For each fixed subtraction set and convention pair there is a nonnegative integer bound on both absolute payoff differences, uniform in the initial heap size.",
+          "correspondence": "The Lean fold enumerates precisely the legal moves, uses both reversed roles and reversed rule entries at the smaller heap, and makes the two signed payoff differences before taking their natural absolute values.",
+          "definitions": "The introduction fixes the rules of play and defines a player’s discrepancy. Definition Two on pages four and five gives the four outcomes and the dual convention used in recursion.",
+          "hypotheses": "The subtraction set is a nonempty set of positive integers, the heap size is a nonnegative integer, and each player commits to one of the two fixed rules used in Definition Two.",
+          "reviewer": "site-review-itmaVJdv68OogxJsHZ4e9n1SsyR9tFLAiMiU-YU-20c",
+          "scope": "The proposition is the independent conjecture in Section Six. Its four convention profiles are those defined in Section Two, and the bound is quantified inside the choice of subtraction set and profile pair.",
+          "source_statement": "The source is Conjecture Seventeen on page twelve of version two of the four authors’ preprint. It asks for bounded discrepancies for any subtraction set and any two tie-breaking conventions."
+        },
+        "dependencies": "The mathematical dependencies are the introductory definition of the game and discrepancies, Definition Two on payoff recursion, and the statement of Conjecture Seventeen. The Lean target imports Mathlib.",
+        "domains": "Natural numbers encode heap sizes and payoffs. The subtraction set may be infinite, each legal move list is finite, and a pair of Boolean rules covers all four profiles.",
+        "evidence": {
+          "audit_sha256": "0eadf91953c2b997f43d6b78ce1bedb220d2d638db09601c9e523a4d04575a3f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "978796f8963f6542297149fc568b8d2fc03ae077bf841392e5d2d68d15005ae6"
+        },
+        "nonvacuity": "Nonempty positive subtraction sets and all four convention profiles are permitted. The paper’s first table gives a heap and two conventions with a nonzero difference in the second player’s payoff.",
+        "preparer": "site-publication-28fac31ef90b9b41c9db49deacea9b1ee99aa491",
+        "reviewer": "site-review-itmaVJdv68OogxJsHZ4e9n1SsyR9tFLAiMiU-YU-20c",
+        "source_sha256": "f6726759f0612418f3951fb7e0f2f116256cb800e3eac661ace4dbabed443f46",
+        "target_digest": "089dd0c744e7a9abce3f1b5f8fadc49b744be8ec6ddf788a37403ff433b46378"
+      },
       "source": {
         "authors": [
           "Anjali Bhagat",
@@ -37,7 +61,7 @@
         "revision": "28fac31ef90b9b41c9db49deacea9b1ee99aa491",
         "sha256": "f6726759f0612418f3951fb7e0f2f116256cb800e3eac661ace4dbabed443f46"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "089dd0c744e7a9abce3f1b5f8fadc49b744be8ec6ddf788a37403ff433b46378"
     }
   }
