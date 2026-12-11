@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty set is outside the stated domain. Under the no-legal-move rule its outcomes would all be zero.",
+      "clause": "subtraction-set",
+      "conclusion": "The outcome and the boundedness assertion are built for each subtraction set satisfying these hypotheses.",
+      "definitions": "A set of natural numbers with all members positive represents exactly a subset of the positive integers.",
+      "dependencies": "The set domain comes from the introduction and the minimum in Definition Two of the fixed paper.",
+      "hypotheses": "Nonemptiness and positivity allow the minimum used in Definition Two and exclude zero as a step.",
+      "nonvacuity": "Singletons and infinite sets satisfy the domain assumptions, for example the set of all positive integers.",
+      "quantifiers": "The outer universal quantifier ranges over sets of natural numbers before either convention is chosen.",
+      "scope_and_credit": "Bhagat, Kulkarni, Larsson, and Murali use a subset of the positive integers in their definition. The Lean quantifier permits infinite sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Removal of the whole heap is permitted. At zero or below the minimum subtraction, the test never succeeds.",
+      "clause": "legal-moves",
+      "conclusion": "Every legal removal is considered as one candidate and every illegal removal leaves the accumulated choice intact.",
+      "definitions": "The legality test in the fold selects exactly the intersection of the subtraction set with the integers from one through the heap size.",
+      "dependencies": "The initial game description and the legal-move set in Definition Two determine the exact iteration domain.",
+      "hypotheses": "A legal removal belongs to the fixed subtraction set and satisfies both the positive lower limit and the current heap upper limit.",
+      "nonvacuity": "At heap one and with one available in the subtraction set, the fold considers the positive removal of one.",
+      "quantifiers": "For each natural heap size the fold considers every integer from zero through the heap size.",
+      "scope_and_credit": "The paper defines the same move availability for each player even when the two players commit to different tie-breaking conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both symmetric profiles are fixed by the exchange. The two mixed profiles are exchanged with one another.",
+      "clause": "dual-convention",
+      "conclusion": "The recursive call exchanges the two entries of the convention in the smaller heap.",
+      "definitions": "The first Boolean represents the mover and the second the opponent. The true value encodes friendly and the false value antagonistic.",
+      "dependencies": "Section Two defines the four profiles and explicitly defines their dual immediately before Definition Two.",
+      "hypotheses": "A legal move switches the player to move. Each player retains their own committed rule after this switch.",
+      "nonvacuity": "The two independent Boolean entries realize all four convention pairs listed in the source.",
+      "quantifiers": "The outcome is computed for each heap and each ordered pair of rules, with a dual profile at every successor.",
+      "scope_and_credit": "The four profiles and their dual are definitions by the original authors. The frozen target uses ordered Boolean pairs to express them.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero heap is terminal by positivity, and a positive heap below the minimum subtraction is terminal too.",
+      "clause": "terminal-payoffs",
+      "conclusion": "At a terminal heap the unchanged initial accumulator gives zero continuation payoff in both coordinates.",
+      "definitions": "The fold starts with the zero payoff pair. Each illegal candidate returns the current accumulator.",
+      "dependencies": "Definition Two sets both coordinate functions to zero below the minimum of the subtraction set.",
+      "hypotheses": "A heap is terminal precisely when it has no legal subtraction, equivalently when it is below the least available subtraction.",
+      "nonvacuity": "For a subtraction set with minimum two, heap one witnesses the terminal condition while the heap is positive.",
+      "quantifiers": "For each profile and each heap with no legal subtraction, the same terminal outcome is used.",
+      "scope_and_credit": "The zero pair records continuation payoffs for the authors’ game, with any pebbles earned earlier outside this continuation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A move that empties the heap gives the full immediate award to the mover because both successor coordinates are zero.",
+      "clause": "candidate-payoffs",
+      "conclusion": "The ordered candidate contains the current mover’s total continuation payoff first and the opponent’s total continuation payoff second.",
+      "definitions": "The successor has the other player first. The immediate award is added to the successor’s second payoff and the successor’s first payoff becomes the present second payoff.",
+      "dependencies": "The strong recursion follows Definition Two, using the dual profile and the exchanged successor coordinates.",
+      "hypotheses": "A positive legal move is at most the current heap. Subtracting it therefore reaches a strictly smaller natural heap.",
+      "nonvacuity": "Every legal candidate has a positive first coordinate, so a legal candidate strictly improves on the zero initial accumulator.",
+      "quantifiers": "The candidate is formed for every legal removal at each nonterminal heap under the current profile.",
+      "scope_and_credit": "The authors specify this recurrence in Definition Two. The Lean pair combines the immediate award and the two continuation payoffs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When both coordinates tie, retaining the earlier candidate preserves the ordered payoff pair, as allowed by the footnote to Definition Two.",
+      "clause": "maximize-and-break-ties",
+      "conclusion": "The preferred payoff pair has maximal first coordinate and the required maximum or minimum second coordinate among those candidates.",
+      "definitions": "The comparison first maximizes the mover’s payoff. It then compares the opponent’s payoff in the direction indicated by the mover’s rule.",
+      "dependencies": "The maximum and the two tie choices follow the formulas on pages four and five and footnote Three.",
+      "hypotheses": "The second coordinate affects selection only when the first coordinates of the two candidates are equal.",
+      "nonvacuity": "There is at least one legal candidate in a nonterminal heap and its positive first coordinate displaces the initial accumulator.",
+      "quantifiers": "At each nonterminal heap for each fixed profile, the fold compares all candidate payoff pairs.",
+      "scope_and_credit": "The original authors define the tie choices. At the initial heap the two coordinates name the first and second players.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal profiles are included, with both differences zero. Terminal heaps give zero for any pair of profiles.",
+      "clause": "uniform-bound",
+      "conclusion": "The natural absolute values of both integer differences are at most the same bound at every heap size.",
+      "definitions": "For each coordinate the discrepancy is the payoff after changing conventions minus the payoff before changing conventions, taken as an integer.",
+      "dependencies": "Section One defines player discrepancies, Definition Two supplies the four outcomes and Section Six asks for bounded discrepancies.",
+      "hypotheses": "The two outcomes use the same subtraction set and initial heap, with each convention fixing both players’ rules throughout the game.",
+      "nonvacuity": "The heap ranges over all natural numbers, and arbitrary pairs include mixed profiles. The examples in the paper show payoffs can differ.",
+      "quantifiers": "For every admissible subtraction set and every ordered convention pair, one natural bound is chosen before any heap size is quantified.",
+      "scope_and_credit": "Conjecture Seventeen is the four authors’ separate boundedness assertion. The first and second payoff bounds are exactly its two player coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "978796f8963f6542297149fc568b8d2fc03ae077bf841392e5d2d68d15005ae6",
+  "repository": "lean4human/L4H-20261211-061904-7FA0-BoundedPayoffDifferencesInCumulativeSubtractionGames",
+  "reviewer_operation": "site-review-itmaVJdv68OogxJsHZ4e9n1SsyR9tFLAiMiU-YU-20c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper fixes the game and its positive subtraction sizes in the introduction, defines the direction of an individual discrepancy before Table One, and specifies all four conventions and their terminal and successor outcomes in Definition Two. The frozen manuscript and Lean target cover each of those parts and the separate Section Six assertion. Its quantifier order chooses a natural bound for a given subtraction set and convention pair, and the conclusions bound both absolute payoff differences at every heap size.",
+  "source_digest": "f6726759f0612418f3951fb7e0f2f116256cb800e3eac661ace4dbabed443f46",
+  "target_id": "proposition"
+}
