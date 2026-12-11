@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-061904-7FA0-BoundedPayoffDifferencesInCumulativeSubtractionGames",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a nonempty subtraction set $S\\subseteq\\mathbb{Z}_{>0}$. For each $X\\in\\tau=\\{\\mathrm{FvF},\\mathrm{FvA},\\mathrm{AvF},\\mathrm{AvA}\\}$, let $o_X^i(h)$ be the pure subgame-perfect equilibrium payoff of player $i$ at initial heap size $h$, as defined below. Player one moves first.\n\nConjecture Seventeen asserts that for every such $S$ and every pair $X,Y\\in\\tau$, there exists a nonnegative integer $B$, which may depend on $S,X,Y$, such that for all $h\\in\\mathbb{Z}_{\\ge 0}$ and both $i\\in\\{1,2\\}$,\n$$\n\\left|o_Y^i(h)-o_X^i(h)\\right|\\le B.\n$$",
+          "title": "Bounded payoff differences in cumulative subtraction games",
+          "value": "This conjecture asks whether tie-breaking choices can change either player's equilibrium payoff by arbitrarily large amounts as the initial heap grows with the rules fixed."
+        },
+        "zh": {
+          "statement": "固定非空减法集 $S\\subseteq\\mathbb{Z}_{>0}$。对每个 $X\\in\\tau=\\{\\mathrm{FvF},\\mathrm{FvA},\\mathrm{AvF},\\mathrm{AvA}\\}$，以 $o_X^i(h)$ 表示初始堆大小为 $h$ 时玩家 $i$ 的纯策略子博弈精炼均衡收益，具体递推见下文。玩家一先行动。\n\n猜想十七断言，对每个这样的 $S$ 和任意两种约定 $X,Y\\in\\tau$，存在可依赖于 $S,X,Y$ 的非负整数 $B$，使得对所有 $h\\in\\mathbb{Z}_{\\ge 0}$ 和两位玩家 $i\\in\\{1,2\\}$ 均有\n$$\n\\left|o_Y^i(h)-o_X^i(h)\\right|\\le B.\n$$",
+          "title": "累积减法游戏中的收益差有界性",
+          "value": "该猜想考察固定减法集后，随着初始堆大小增长，平局处理规则能否让任一玩家的均衡收益产生任意大的变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anjali Bhagat",
+          "Tanmay Kulkarni",
+          "Urban Larsson",
+          "Divya Murali"
+        ],
+        "locator": "Conjecture Seventeen in Section Six on page twelve. Definition Two on pages four and five.",
+        "path": "README.md",
+        "prior_credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson, and Divya Murali posed this conjecture and defined the four payoff conventions in their paper.",
+        "revision": "28fac31ef90b9b41c9db49deacea9b1ee99aa491",
+        "sha256": "f6726759f0612418f3951fb7e0f2f116256cb800e3eac661ace4dbabed443f46"
+      },
+      "state": "preparing",
+      "target_digest": "089dd0c744e7a9abce3f1b5f8fadc49b744be8ec6ddf788a37403ff433b46378"
+    }
+  }
 }
